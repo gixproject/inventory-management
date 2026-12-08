@@ -26,9 +26,10 @@ jobs:
         with:
           python-version: "3.12"
           enable-cache: true
-          cache-dependency-glob: server/uv.lock
+          cache-dependency-glob: server/pyproject.toml
       - name: Install dependencies
-        run: uv sync --locked
+        # uv.lock is gitignored (same registry-leak reasoning as package-lock.json), so no --locked.
+        run: uv sync
       - name: Run pytest with coverage
         # Coverage is scoped to the API modules; generate_data.py is a one-off script.
         run: >
