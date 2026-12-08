@@ -409,7 +409,7 @@ export default {
       const categoryMap = {}
 
       // Use a single neutral slate/gray color for all categories
-      const singleColor = '#64748b' // Neutral slate gray color
+      const singleColor = 'var(--color-muted)' // Neutral slate gray (theme token; bound via :style so var() resolves)
 
       // Get SKUs from orders in the filtered time period
       const orderedSkus = new Set()
@@ -801,7 +801,7 @@ export default {
 
 .kpi-progress {
   height: 100%;
-  background: #3b82f6;
+  background: var(--color-accent-bright);
   border-radius: 3px;
   transition: width 0.6s ease;
 }
@@ -883,7 +883,7 @@ export default {
 
 .donut-center-label {
   font-size: 12px;
-  fill: #64748b;
+  fill: var(--color-muted);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -1050,7 +1050,7 @@ export default {
   width: 100%;
   max-width: 60px;
   min-height: 8px;
-  background: #3b82f6;
+  background: var(--color-accent-bright);
   border-radius: 6px 6px 0 0;
   transition: all 0.3s ease;
   cursor: pointer;
@@ -1064,7 +1064,7 @@ export default {
 }
 
 .line-bar:hover {
-  background: #2563eb;
+  background: var(--color-accent);
   transform: scaleY(1.05);
 }
 
@@ -1220,6 +1220,20 @@ export default {
   font-size: 0.95rem;
 }
 
+/* Purple task gradient is light-mode only; dark theme uses the orange accent */
+[data-theme="dark"] .task-input:focus {
+  border-color: var(--color-accent);
+}
+
+[data-theme="dark"] .task-add-btn {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+[data-theme="dark"] .task-checkbox {
+  accent-color: var(--color-accent);
+}
+
 .task-delete-btn {
   width: 28px;
   height: 28px;
@@ -1254,12 +1268,12 @@ export default {
 }
 
 .po-button.create {
-  background: #3b82f6;
-  color: white;
+  background: var(--color-accent-bright);
+  color: var(--color-on-accent);
 }
 
 .po-button.create:hover {
-  background: #2563eb;
+  background: var(--color-accent);
   transform: translateY(-1px);
   box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
 }

@@ -181,15 +181,16 @@ const formatDate = (dateString) => {
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-strong) 100%);
+  color: var(--color-on-accent);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 2rem;
   letter-spacing: 0.025em;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  /* 20% accent glow; equals rgba(37, 99, 235, 0.2) in light mode */
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-accent) 20%, transparent);
 }
 
 .profile-name {

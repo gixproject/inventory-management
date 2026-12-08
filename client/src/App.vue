@@ -333,6 +333,12 @@ export default {
   --color-border-strong: #cbd5e1;
   --color-surface-alt: #f1f5f9;
   --color-accent-soft: #eff6ff;
+  /* Accent shades. Light values are the original blues so light mode is unchanged;
+     dark mode swaps them for orange. */
+  --color-accent-bright: #3b82f6;   /* chart bars, primary button fills */
+  --color-accent-strong: #1e40af;   /* accent text on a soft accent background */
+  --color-accent-soft-strong: #dbeafe;
+  --color-on-accent: #ffffff;       /* text/icons on accent fills */
   /* Pale status tints used behind highlight boxes */
   --tint-blue: #eff6ff;
   --tint-red: #fef2f2;
@@ -342,23 +348,29 @@ export default {
   color-scheme: light;
 }
 
-/* Dark theme: only token overrides; components consume the tokens */
+/* Dark theme: navy surfaces with an orange accent. Only token overrides;
+   components consume the tokens */
 [data-theme="dark"] {
-  --color-text: #e2e8f0;
-  --color-muted: #94a3b8;
-  --color-text-secondary: #cbd5e1;
-  --color-border: #334155;
-  --color-border-strong: #475569;
-  --color-bg: #0b1120;
-  --color-surface: #111827;
-  --color-surface-alt: #1e293b;
-  --color-accent-soft: rgba(96, 165, 250, 0.15);
+  --color-text: #e6edf7;
+  --color-muted: #9fb0cc;
+  --color-text-secondary: #c3cfe2;
+  --color-border: #24365a;
+  --color-border-strong: #33497a;
+  --color-bg: #0b1426;
+  --color-surface: #13203a;
+  --color-surface-alt: #1a2a4a;
+  --color-accent-soft: rgba(249, 115, 22, 0.14);
+  --color-accent-bright: #f97316;
+  --color-accent-strong: #fdba74;
+  --color-accent-soft-strong: rgba(249, 115, 22, 0.24);
+  /* Navy on orange: white on #f97316 fails contrast */
+  --color-on-accent: #0b1426;
   --tint-blue: rgba(59, 130, 246, 0.14);
   --tint-red: rgba(239, 68, 68, 0.14);
   --tint-green: rgba(34, 197, 94, 0.14);
   --tint-yellow: rgba(245, 158, 11, 0.14);
   --tint-purple: rgba(139, 92, 246, 0.14);
-  --color-accent: #60a5fa;
+  --color-accent: #f97316;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }

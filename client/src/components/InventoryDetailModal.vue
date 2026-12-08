@@ -397,7 +397,7 @@ const getSummaryCardClass = () => {
 
 .info-value.total-value {
   font-size: 1.125rem;
-  color: #2563eb;
+  color: var(--color-accent);
   font-weight: 700;
 }
 

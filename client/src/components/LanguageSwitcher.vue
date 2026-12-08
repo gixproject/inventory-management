@@ -205,8 +205,8 @@ const selectLanguage = (locale) => {
 }
 
 .dropdown-item.active {
-  background: var(--tint-blue);
-  color: #2563eb;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 
 .language-name {
@@ -214,7 +214,7 @@ const selectLanguage = (locale) => {
 }
 
 .check-icon {
-  color: #2563eb;
+  color: var(--color-accent);
   flex-shrink: 0;
 }
 </style>

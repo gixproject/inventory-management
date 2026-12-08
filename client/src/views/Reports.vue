@@ -408,14 +408,23 @@ export default {
 
 .bar {
   width: 100%;
-  background: linear-gradient(to top, #3b82f6, #60a5fa);
+  background: linear-gradient(to top, var(--color-accent-bright), #60a5fa);
   border-radius: 4px 4px 0 0;
   transition: all 0.3s;
   cursor: pointer;
 }
 
 .bar:hover {
-  background: linear-gradient(to top, #2563eb, #3b82f6);
+  background: linear-gradient(to top, var(--color-accent), var(--color-accent-bright));
+}
+
+/* #60a5fa has no token; swap the light-blue gradient top for the pale accent in dark mode */
+[data-theme="dark"] .bar {
+  background: linear-gradient(to top, var(--color-accent-bright), var(--color-accent-strong));
+}
+
+[data-theme="dark"] .bar:hover {
+  background: var(--color-accent);
 }
 
 .bar-label {
@@ -440,7 +449,7 @@ export default {
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #3b82f6;
+  border-left: 4px solid var(--color-accent-bright);
 }
 
 .stat-label {

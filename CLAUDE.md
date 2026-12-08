@@ -91,7 +91,8 @@ Task-specific pitfalls live in the matching skill under `.claude/skills/`. Add n
 - Styles: `client/src/App.vue`
 
 ## Design System
-- Colors: Slate/gray (#0f172a, #64748b, #e2e8f0)
+- Themes: light (slate/gray, blue accent) and dark (navy, orange accent), toggled via `data-theme` on `<html>` (`useTheme`). All colors are `--color-*` tokens in `App.vue` `:root` / `[data-theme="dark"]`. Use tokens, not hex.
+- Accent: `--color-accent`, `--color-accent-bright`, `--color-accent-strong`, `--color-accent-soft(-strong)`. Text on accent fills uses `--color-on-accent` (navy in dark mode; white on orange fails contrast).
 - Status: green/blue/yellow/red
 - Charts: Custom SVG, CSS Grid for layouts
 - No emojis in UI

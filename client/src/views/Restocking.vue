@@ -287,27 +287,27 @@ export default {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #2563eb;
+  background: var(--color-accent);
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .budget-slider::-webkit-slider-thumb:hover {
-  background: #1e40af;
+  background: var(--color-accent-strong);
 }
 
 .budget-slider::-moz-range-thumb {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #2563eb;
+  background: var(--color-accent);
   cursor: pointer;
   border: none;
   transition: background 0.2s;
 }
 
 .budget-slider::-moz-range-thumb:hover {
-  background: #1e40af;
+  background: var(--color-accent-strong);
 }
 
 .budget-range-labels {
@@ -319,8 +319,8 @@ export default {
 }
 
 .place-order-btn {
-  background: #2563eb;
-  color: white;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   border: none;
   padding: 0.5rem 1.5rem;
   border-radius: 6px;
@@ -331,7 +331,7 @@ export default {
 }
 
 .place-order-btn:hover:not(:disabled) {
-  background: #1e40af;
+  background: var(--color-accent-strong);
 }
 
 .place-order-btn:disabled {
