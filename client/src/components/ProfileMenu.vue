@@ -1,15 +1,18 @@
 <template>
-  <div class="profile-menu">
+  <div class="profile-menu" :class="{ compact }">
     <button
       class="profile-button"
       @click="toggleDropdown"
       @blur="handleBlur"
+      :title="buttonTitle"
+      :aria-label="currentUser.name"
     >
       <div class="avatar">
         {{ getInitials(currentUser.name) }}
       </div>
       <span class="profile-name">{{ currentUser.name }}</span>
       <svg
+        v-if="!compact"
         class="chevron"
         :class="{ 'chevron-open': isDropdownOpen }"
         width="16"
@@ -21,6 +24,7 @@
       </svg>
     </button>
 
+    <!-- Dropdown opens upward from sidebar footer to avoid clipping -->
     <div v-if="isDropdownOpen" class="dropdown-menu">
       <div class="dropdown-header">
         <div class="avatar-large">
@@ -64,7 +68,7 @@
         @mousedown.prevent="handleLogout"
       >
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-          <path d="M7 15H4C3.44772 15 3 14.5523 3 14V4C3 3.44772 3.44772 3 4 3H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M7 15H4C3.44772 15 3 14.5523 3 14 V4C3 3.44772 3.44772 3 4 3H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M11 12L15 9M15 9L11 6M15 9H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         {{ t('profile.logout') }}
@@ -78,6 +82,13 @@ import { ref, computed } from 'vue'
 import { useAuth } from '../composables/useAuth'
 import { useI18n } from '../composables/useI18n'
 
+const props = defineProps({
+  compact: {
+    type: Boolean,
+    default: false
+  }
+})
+
 const { currentUser, logout, getInitials } = useAuth()
 const { t } = useI18n()
 
@@ -86,6 +97,10 @@ const emit = defineEmits(['show-profile-details', 'show-tasks'])
 
 const pendingTaskCount = computed(() => {
   return currentUser.value.tasks.filter(task => task.status === 'pending').length
+})
+
+const buttonTitle = computed(() => {
+  return props.compact ? currentUser.value.name : undefined
 })
 
 const toggleDropdown = () => {
@@ -131,6 +146,7 @@ const handleLogout = () => {
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: inherit;
+  width: 100%;
 }
 
 .profile-button:hover {
@@ -150,27 +166,53 @@ const handleLogout = () => {
   font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.025em;
+  flex-shrink: 0;
 }
 
 .profile-name {
   font-size: 0.875rem;
   font-weight: 500;
   color: #0f172a;
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact .profile-name {
+  /* Hidden visually but accessible */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.compact .profile-button {
+  justify-content: center;
+  padding: 0.5rem;
 }
 
 .chevron {
   color: #64748b;
   transition: transform 0.2s ease;
+  flex-shrink: 0;
 }
 
 .chevron-open {
   transform: rotate(180deg);
 }
 
+/* Dropdown opens upward from sidebar footer, left-anchored to extend right over content */
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
   min-width: 280px;
   background: white;
   border: 1px solid #e2e8f0;

@@ -1,9 +1,11 @@
 <template>
-  <div class="language-switcher">
+  <div class="language-switcher" :class="{ compact }">
     <button
       class="language-button"
       @click="toggleDropdown"
       @blur="handleBlur"
+      :title="buttonTitle"
+      :aria-label="localeName"
     >
       <svg
         width="20"
@@ -19,6 +21,7 @@
       </svg>
       <span class="language-label">{{ localeName }}</span>
       <svg
+        v-if="!compact"
         class="chevron"
         :class="{ 'chevron-open': isDropdownOpen }"
         width="16"
@@ -30,6 +33,7 @@
       </svg>
     </button>
 
+    <!-- Dropdown opens upward in sidebar footer to avoid clipping -->
     <div v-if="isDropdownOpen" class="dropdown-menu">
       <button
         v-for="locale in availableLocales"
@@ -55,8 +59,15 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from '../composables/useI18n'
+
+const props = defineProps({
+  compact: {
+    type: Boolean,
+    default: false
+  }
+})
 
 const { currentLocale, setLocale, availableLocales, localeName } = useI18n()
 
@@ -70,6 +81,10 @@ const languageNames = {
 const getLanguageName = (locale) => {
   return languageNames[locale] || locale
 }
+
+const buttonTitle = computed(() => {
+  return props.compact ? localeName.value : undefined
+})
 
 const toggleDropdown = () => {
   isDropdownOpen.value = !isDropdownOpen.value
@@ -106,6 +121,7 @@ const selectLanguage = (locale) => {
   font-family: inherit;
   font-size: 0.875rem;
   color: #334155;
+  width: 100%;
 }
 
 .language-button:hover {
@@ -120,6 +136,26 @@ const selectLanguage = (locale) => {
 
 .language-label {
   font-weight: 500;
+  flex: 1;
+  text-align: left;
+}
+
+.compact .language-label {
+  /* Hidden visually but accessible */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.compact .language-button {
+  justify-content: center;
+  padding: 0.5rem;
 }
 
 .chevron {
@@ -132,10 +168,11 @@ const selectLanguage = (locale) => {
   transform: rotate(180deg);
 }
 
+/* Dropdown opens upward from sidebar footer, left-anchored to extend right over content */
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
   min-width: 160px;
   background: white;
   border: 1px solid #e2e8f0;

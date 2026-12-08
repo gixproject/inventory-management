@@ -6,8 +6,12 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '再入荷',
+    reports: 'レポート',
     companyName: '触媒コンポーネンツ',
-    subtitle: '在庫管理システム'
+    subtitle: '在庫管理システム',
+    collapseSidebar: 'サイドバーを折りたたむ',
+    expandSidebar: 'サイドバーを展開'
   },
 
   // Dashboard
@@ -106,12 +110,14 @@ export default {
     title: '注文',
     description: '顧客注文の表示と管理',
     allOrders: 'すべての注文',
+    submittedOrders: '提出された再入荷注文',
     totalOrders: '総注文数',
     totalRevenue: '総収益',
     avgOrderValue: '平均注文額',
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    noSubmittedOrders: 'まだ再入荷注文が提出されていません',
     table: {
       orderNumber: '注文番号',
       orderId: '注文ID',
@@ -125,7 +131,11 @@ export default {
       totalValue: '合計金額',
       status: 'ステータス',
       expectedDelivery: '予定配達日',
-      actualDelivery: '実際の配達日'
+      actualDelivery: '実際の配達日',
+      submittedDate: '提出日',
+      itemsCount: '品目数',
+      totalCost: '合計コスト',
+      leadTime: 'リードタイム（日）'
     }
   },
 
@@ -185,6 +195,35 @@ export default {
       change: '変化',
       trend: 'トレンド',
       period: '期間'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: '再入荷',
+    description: '需要予測に基づいて再入荷注文を生成および送信',
+    budgetLabel: '予算',
+    recommendations: '推奨事項',
+    placeOrder: '注文する',
+    placing: '注文中...',
+    success: '注文が正常に送信されました',
+    successMessage: '注文{orderNumber}が提出されました。配達予定日：{date}',
+    viewOrders: '注文を表示',
+    orderPlacedHint: '注文が完了しました。新しい注文を作成するには予算を調整してください',
+    noItems: 'この予算で注文する品目はありません',
+    errorTitle: 'エラー',
+    stats: {
+      budget: '予算',
+      totalCost: '合計コスト',
+      remaining: '残り',
+      items: '品目数'
+    },
+    table: {
+      sku: 'SKU',
+      name: '名前',
+      quantity: '数量',
+      unitCost: '単価',
+      lineTotal: '合計'
     }
   },
 

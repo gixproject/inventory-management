@@ -35,5 +35,27 @@ recent_transactions = load_json_file('transactions.json')
 # Load purchase orders
 purchase_orders = load_json_file('purchase_orders.json')
 
+# Submitted restocking orders. In memory by default (reset on restart).
+# Set PERSIST_SUBMITTED_ORDERS=1 to load from and save to data/submitted_orders.json.
+SUBMITTED_ORDERS_FILE = os.path.join(DATA_DIR, 'submitted_orders.json')
+PERSIST_SUBMITTED_ORDERS = os.environ.get('PERSIST_SUBMITTED_ORDERS', '').lower() in ('1', 'true', 'yes')
+
+def _load_submitted_orders():
+    if PERSIST_SUBMITTED_ORDERS and os.path.exists(SUBMITTED_ORDERS_FILE):
+        return load_json_file('submitted_orders.json')
+    return []
+
+submitted_orders = _load_submitted_orders()
+
+def save_submitted_orders(items):
+    """Persist submitted orders when persistence is enabled; no-op otherwise."""
+    if not PERSIST_SUBMITTED_ORDERS:
+        return
+    # Write to a temp file then rename, so a crash mid-write cannot corrupt the file.
+    tmp_path = SUBMITTED_ORDERS_FILE + '.tmp'
+    with open(tmp_path, 'w') as f:
+        json.dump(items, f, indent=2)
+    os.replace(tmp_path, SUBMITTED_ORDERS_FILE)
+
 # All data is now loaded from JSON files in the data/ directory
 # This allows for easier maintenance and updates of the sample data
