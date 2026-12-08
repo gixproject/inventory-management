@@ -18,12 +18,16 @@ Use the Task tool with these specialized subagents for appropriate tasks:
 
 ### Skills
 - **backend-api-test** skill: Use when writing or modifying tests in `tests/backend` directory with pytest and FastAPI TestClient
+- **verify-ui** skill: Use after any UI/design change to verify in the browser with Playwright MCP
 
 ### MCP Tools
 - **ALWAYS use GitHub MCP tools** (`mcp__github__*`) for ALL GitHub operations
   - Exception: Local branches only - use `git checkout -b` instead of `mcp__github__create_branch`
 - **ALWAYS use Playwright MCP tools** (`mcp__playwright__*`) for browser testing
   - Test against: `http://localhost:3000` (frontend), `http://localhost:8001` (API)
+
+## Architecture Reference
+See `CODEBASE.md` for system architecture, data flow, endpoints, and repository layout.
 
 ## Stack
 - **Frontend**: Vue 3 + Composition API + Vite (port 3000)
@@ -47,6 +51,7 @@ npm install && npm run dev
 **Filter System**: 4 filters (Time Period, Warehouse, Category, Order Status) apply to all data via query params
 **Data Flow**: Vue filters → `client/src/api.js` → FastAPI → In-memory filtering → Pydantic validation → Computed properties
 **Reactivity**: Raw data in refs (`allOrders`, `inventoryItems`), derived data in computed properties
+**Comments**: Always document non-obvious logic changes with comments
 
 ## API Endpoints
 - `GET /api/inventory` - Filters: warehouse, category
@@ -61,6 +66,21 @@ npm install && npm run dev
 3. Update Pydantic models when changing JSON data structure
 4. Inventory filters don't support month (no time dimension)
 5. Revenue goals: $800K/month single, $9.6M YTD all months
+6. Restart the backend after server changes (kill `:8001`). A stale process returns 404 for new endpoints and looks like a frontend bug.
+7. `formatCurrency` (`client/src/utils/currency.js`) rounds to 0 decimals. Use `formatCurrencyWithDecimals(v, currency, 2)` for unit prices and line totals.
+8. Every new UI string needs a key in both `client/src/locales/en.js` and `ja.js`.
+9. Call composables (`useI18n`, `useFilters`) once at the top of `setup()`, never inside handlers.
+10. `App.vue` `<style>` is global and shared by all views. Don't rename `.card`, `.stat-card`, `.page-header` or similar classes.
+
+## Known Pre-existing Noise (ignore, not caused by your change)
+- Console: tasks request 404 (`Failed to load tasks`) and `Failed to resolve component: PurchaseOrderModal` on Overview.
+- `.omc/` and `.playwright-mcp/` are local tool output. Never commit them.
+
+## Browser Testing Tips
+- Playwright page snapshots here exceed 150K chars. Use `browser_evaluate` returning targeted `innerText`, rects or computed styles, plus `browser_take_screenshot`.
+- Range sliders: set `value` via `browser_evaluate`, then dispatch `input` and `change` events. Clicks don't move them.
+
+Task-specific pitfalls live in the matching skill under `.claude/skills/`. Add new ones there when found.
 
 ## File Locations
 - Views: `client/src/views/*.vue`

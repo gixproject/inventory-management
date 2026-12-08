@@ -6,8 +6,12 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
+    reports: 'Reports',
     companyName: 'Catalyst Components',
-    subtitle: 'Inventory Management System'
+    subtitle: 'Inventory Management System',
+    collapseSidebar: 'Collapse sidebar',
+    expandSidebar: 'Expand sidebar'
   },
 
   // Dashboard
@@ -106,12 +110,14 @@ export default {
     title: 'Orders',
     description: 'View and manage customer orders',
     allOrders: 'All Orders',
+    submittedOrders: 'Submitted Restocking Orders',
     totalOrders: 'Total Orders',
     totalRevenue: 'Total Revenue',
     avgOrderValue: 'Avg Order Value',
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    noSubmittedOrders: 'No restocking orders submitted yet',
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -125,7 +131,11 @@ export default {
       totalValue: 'Total Value',
       status: 'Status',
       expectedDelivery: 'Expected Delivery',
-      actualDelivery: 'Actual Delivery'
+      actualDelivery: 'Actual Delivery',
+      submittedDate: 'Submitted Date',
+      itemsCount: 'Items',
+      totalCost: 'Total Cost',
+      leadTime: 'Lead Time (Days)'
     }
   },
 
@@ -185,6 +195,35 @@ export default {
       change: 'Change',
       trend: 'Trend',
       period: 'Period'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Generate and place restocking orders based on demand forecasts',
+    budgetLabel: 'Budget',
+    recommendations: 'Recommendations',
+    placeOrder: 'Place Order',
+    placing: 'Placing...',
+    success: 'Order Placed Successfully',
+    successMessage: 'Order {orderNumber} has been submitted. Expected delivery: {date}',
+    viewOrders: 'View Orders',
+    orderPlacedHint: 'Order placed. Adjust the budget to build a new order',
+    noItems: 'No items to order with this budget',
+    errorTitle: 'Error',
+    stats: {
+      budget: 'Budget',
+      totalCost: 'Total Cost',
+      remaining: 'Remaining',
+      items: 'Items'
+    },
+    table: {
+      sku: 'SKU',
+      name: 'Name',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total'
     }
   },
 

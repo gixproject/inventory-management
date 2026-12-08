@@ -12,6 +12,14 @@ ENV/
 dist/
 build/
 
+# Runtime data written when PERSIST_SUBMITTED_ORDERS=1
+server/data/submitted_orders.json
+server/data/submitted_orders.json.tmp
+
+# Local agent tool output
+.omc/
+.playwright-mcp/
+
 # Node.js
 node_modules/
 client/package-lock.json
