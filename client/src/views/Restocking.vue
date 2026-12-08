@@ -265,7 +265,7 @@ export default {
 .budget-display {
   font-size: 2rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-text);
   text-align: center;
   margin-bottom: 1.5rem;
 }
@@ -274,7 +274,7 @@ export default {
   width: 100%;
   height: 8px;
   border-radius: 4px;
-  background: #e2e8f0;
+  background: var(--color-border);
   outline: none;
   -webkit-appearance: none;
   appearance: none;
@@ -315,7 +315,7 @@ export default {
   justify-content: space-between;
   margin-top: 0.5rem;
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--color-muted);
 }
 
 .place-order-btn {
@@ -335,14 +335,14 @@ export default {
 }
 
 .place-order-btn:disabled {
-  background: #cbd5e1;
+  background: var(--color-border-strong);
   cursor: not-allowed;
 }
 
 .empty-state {
   text-align: center;
   padding: 3rem;
-  color: #64748b;
+  color: var(--color-muted);
   font-size: 0.938rem;
 }
 

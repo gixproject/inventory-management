@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
+import { getInitialTheme, applyTheme } from './composables/useTheme'
 import Dashboard from './views/Dashboard.vue'
 import Inventory from './views/Inventory.vue'
 import Orders from './views/Orders.vue'
@@ -21,6 +22,9 @@ const router = createRouter({
     { path: '/reports', component: Reports }
   ]
 })
+
+// Set data-theme before mounting so the first paint uses the right palette
+applyTheme(getInitialTheme())
 
 const app = createApp(App)
 app.use(router)
