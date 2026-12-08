@@ -23,6 +23,7 @@ Use the Task tool with these specialized subagents for appropriate tasks:
 ### MCP Tools
 - **ALWAYS use GitHub MCP tools** (`mcp__github__*`) for ALL GitHub operations
   - Exception: Local branches only - use `git checkout -b` instead of `mcp__github__create_branch`
+- **Open every PR against `main`**, even when the branch was cut from another feature branch. The Claude Code Review workflow only exists on `main`, so a PR based elsewhere gets no review, and retargeting it later does not trigger one.
 - **ALWAYS use Playwright MCP tools** (`mcp__playwright__*`) for browser testing
   - Test against: `http://localhost:3000` (frontend), `http://localhost:8001` (API)
 
