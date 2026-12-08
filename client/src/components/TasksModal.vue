@@ -396,6 +396,12 @@ label {
   background: var(--color-surface);
 }
 
+/* Purple brand gradient/ring stays in light mode; dark theme swaps to accent */
+[data-theme="dark"] .task-input:focus,
+[data-theme="dark"] .task-select:focus {
+  border-color: var(--color-accent);
+}
+
 .task-add-btn {
   padding: 0.75rem 1.75rem;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -416,6 +422,11 @@ label {
 .task-add-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+[data-theme="dark"] .task-add-btn {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .tasks-divider {
@@ -488,6 +499,10 @@ label {
   cursor: pointer;
   accent-color: #667eea;
   flex-shrink: 0;
+}
+
+[data-theme="dark"] .task-checkbox {
+  accent-color: var(--color-accent);
 }
 
 .task-title {

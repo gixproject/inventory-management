@@ -158,8 +158,9 @@ export default {
 
 .filter-select:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: var(--color-accent-bright);
+  /* 10% accent ring; equals rgba(59, 130, 246, 0.1) in light mode */
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-bright) 10%, transparent);
 }
 
 .reset-filters-btn {
