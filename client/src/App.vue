@@ -43,6 +43,23 @@
             />
           </svg>
         </button>
+        <button
+          class="theme-toggle"
+          @click="toggleTheme"
+          :aria-pressed="theme === 'dark'"
+          :aria-label="t('nav.toggleTheme')"
+          :title="isCollapsed ? t('nav.toggleTheme') : undefined"
+        >
+          <!-- Moon icon in light mode, sun icon in dark mode -->
+          <svg v-if="theme === 'dark'" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2V4M10 16V18M2 10H4M16 10H18M4.3 4.3L5.7 5.7M14.3 14.3L15.7 15.7M4.3 15.7L5.7 14.3M14.3 5.7L15.7 4.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg v-else width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <span class="theme-label">{{ theme === 'dark' ? t('nav.lightMode') : t('nav.darkMode') }}</span>
+        </button>
         <LanguageSwitcher :compact="isCollapsed" />
         <ProfileMenu
           :compact="isCollapsed"
@@ -80,6 +97,7 @@ import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { api } from './api'
 import { useAuth } from './composables/useAuth'
 import { useI18n } from './composables/useI18n'
+import { useTheme } from './composables/useTheme'
 import FilterBar from './components/FilterBar.vue'
 import ProfileMenu from './components/ProfileMenu.vue'
 import ProfileDetailsModal from './components/ProfileDetailsModal.vue'
@@ -98,6 +116,7 @@ export default {
   setup() {
     const { currentUser } = useAuth()
     const { t } = useI18n()
+    const { theme, toggleTheme } = useTheme()
     const showProfileDetails = ref(false)
     const showTasks = ref(false)
     const apiTasks = ref([])
@@ -279,7 +298,9 @@ export default {
       navItems,
       isCollapsed,
       isForcedCollapsed,
-      toggleSidebar
+      toggleSidebar,
+      theme,
+      toggleTheme
     }
   }
 }
@@ -308,6 +329,69 @@ export default {
   --z-filterbar: 90;
   --z-dropdown: 1000;
   --z-modal: 2000;
+  --color-text-secondary: #475569;
+  --color-border-strong: #cbd5e1;
+  --color-surface-alt: #f1f5f9;
+  --color-accent-soft: #eff6ff;
+  /* Pale status tints used behind highlight boxes */
+  --tint-blue: #eff6ff;
+  --tint-red: #fef2f2;
+  --tint-green: #f0fdf4;
+  --tint-yellow: #fffbeb;
+  --tint-purple: #f5f3ff;
+  color-scheme: light;
+}
+
+/* Dark theme: only token overrides; components consume the tokens */
+[data-theme="dark"] {
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-text-secondary: #cbd5e1;
+  --color-border: #334155;
+  --color-border-strong: #475569;
+  --color-bg: #0b1120;
+  --color-surface: #111827;
+  --color-surface-alt: #1e293b;
+  --color-accent-soft: rgba(96, 165, 250, 0.15);
+  --tint-blue: rgba(59, 130, 246, 0.14);
+  --tint-red: rgba(239, 68, 68, 0.14);
+  --tint-green: rgba(34, 197, 94, 0.14);
+  --tint-yellow: rgba(245, 158, 11, 0.14);
+  --tint-purple: rgba(139, 92, 246, 0.14);
+  --color-accent: #60a5fa;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+/* Sidebar theme toggle; mirrors .collapse-toggle look */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--color-surface);
+  border-color: var(--color-muted);
+  color: var(--color-text);
+}
+
+.app.sidebar-collapsed .theme-toggle {
+  justify-content: center;
+}
+
+.app.sidebar-collapsed .theme-label {
+  display: none;
 }
 
 * {
@@ -319,7 +403,7 @@ export default {
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background: var(--color-bg);
-  color: #1e293b;
+  color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -432,7 +516,7 @@ body {
 
 .nav-item.active {
   color: var(--color-accent);
-  background: #eff6ff;
+  background: var(--color-accent-soft);
 }
 
 .nav-icon {
@@ -561,7 +645,7 @@ body {
 }
 
 .stat-card:hover {
-  border-color: #cbd5e1;
+  border-color: var(--color-border-strong);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
@@ -644,7 +728,7 @@ th {
   text-align: left;
   padding: var(--space-2) var(--space-3);
   font-weight: 600;
-  color: #475569;
+  color: var(--color-text-secondary);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -652,8 +736,8 @@ th {
 
 td {
   padding: var(--space-2) var(--space-3);
-  border-top: 1px solid #f1f5f9;
-  color: #334155;
+  border-top: 1px solid var(--color-surface-alt);
+  color: var(--color-text-secondary);
   font-size: 0.875rem;
 }
 
@@ -741,7 +825,7 @@ tbody tr:hover {
 }
 
 .error {
-  background: #fef2f2;
+  background: var(--tint-red);
   border: 1px solid #fecaca;
   color: #991b1b;
   padding: var(--space-4);

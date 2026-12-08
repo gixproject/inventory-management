@@ -11,7 +11,10 @@ export default {
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System',
     collapseSidebar: 'Collapse sidebar',
-    expandSidebar: 'Expand sidebar'
+    expandSidebar: 'Expand sidebar',
+    darkMode: 'Dark mode',
+    lightMode: 'Light mode',
+    toggleTheme: 'Toggle dark mode'
   },
 
   // Dashboard
