@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: server/uv.lock
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Run pytest with coverage
+        # Coverage is scoped to the API modules; generate_data.py is a one-off script.
+        run: >
+          uv run pytest ../tests/backend -c ../tests/pytest.ini
+          --cov=main --cov=mock_data --cov-report=term-missing --cov-fail-under=90
+
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        # package-lock.json is gitignored on purpose (see CLAUDE.md), so npm ci is not possible.
+        run: npm install --no-audit --no-fund
+      - name: Build
+        run: npm run build
